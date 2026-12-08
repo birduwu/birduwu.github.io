@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<head>
+    <script src="enemy.js"></script>
+    <script src="main.js"></script>
+    <link rel="stylesheet" href="main.css">
+    <title>Hellspawn</title>
+</head>
+
+<body>
+    <div class="top-bar">
+        <br><br>
+        <h1 style="display:inline">&nbsp Hellspawn &nbsp</h1>
+        <button onclick="saveData()" title="">Save</button>
+        <button onclick="loadData(true)" title="">Load</button>
+        <button onclick="clearData(true)" title="">Clear Data</button>
+        <button onclick="clearData(false)" title="">Clear Data (No Reload)</button>
+        <button onclick="testMax()" title="">Max Stats</button>
+        <br><br><br>
+    </div>
+
+    <div class="l-sidebar" style="width:15%">
+        <h2>Resources</h2>
+        <p id="souls"></p>
+        <p id="knowledge"></p>
+        <hr>
+    </div>
+
+    <div class="r-sidebar" width="30%">
+        <h2>Battle</h2>
+
+        <h3>You</h3>
+        <p id="level"></p>
+        <p id="exp"></p>
+        <p id="hp"></p>
+        <p id="attack"></p>
+        <p id="defense"></p>
+        <p id="speed"></p>
+
+        <hr>
+
+        <h3>Enemy</h3>
+        <p id="en name"></p>
+        <p id="en hp"></p>
+        <p id="en attack"></p>
+        <p id="en defense"></p>
+        <p id="en speed"></p>
+
+        <hr>
+
+        <p id="pl battle tick"></p>
+        <p id="en battle tick"></p>
+    </div>
+
+    <div class="main">
+
+        <h2>Activities</h2>
+        <div id="acts">
+            <p id="cAct"></p>
+            <button 
+                onclick="setAct('None')" 
+                title="">Cancel Activity</button>
+            <button id="scavenge"
+                onclick="setAct('Scavenge')" 
+                title="Scavenge for weak, lost souls. Most that are left to rot are of bugs and rats.">
+                Scavenge</button>
+            <button id="consume souls"
+                onclick="setAct('Consume Souls')" 
+                title="Ingest scavenged souls for their knowledge - not that bugs have much, but it's something.">
+                Consume Souls</button>
+            <button id="fight imps"
+                onclick="setAct('Fight Imps')" 
+                title="Now that you have a blade, you can easily tear through some lowly imps.">
+                Fight Imps</button>
+        </div>
+        <hr>
+
+        <h2>Upgrades</h2>
+        <div id="ups">
+            <button id="soul bag" 
+                onclick="d.u.soulBag = buyUpg(d.u.soulBag, d.u.mSoulBag, 10, 1.15)" 
+                title="To hold your souls!"></button>
+            <button id="minion" 
+                onclick="d.u.minion = buyUpg(d.u.minion, d.u.mMinion, 25, 1.15)" 
+                title="Coalesce some souls into a more useful form, which can scavenge for you."></button>
+            <button id="forge blade" 
+                onclick="d.u.forgeBlade = buyUpg(d.u.forgeBlade, 1, 40, 1, 10)" 
+                title="Forge your collection of souls into a sharpened blade, to protect against the horrors of Hell."></button>
+            <button id="chain armor" 
+                onclick="d.u.chainArmor = buyUpg(d.u.chainArmor, 1, 20, 1, 20)" 
+                title="Learn to craft souls into a thick, protective chain. This should help you deal with those pesky imps."></button>
+        </div>
+        <hr>
+
+    </div>
+
+</body>
